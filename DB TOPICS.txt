@@ -1,0 +1,420 @@
+-- **************** create, delete, alter, update, insert *************************
+
+-- create table student (name varchar(30), id int , age int, course varchar(30));
+
+-- insert into student (name, id, age , course) values ('Alice', 101, 23, 'IT');
+-- insert into student (name, id, age , course) values ('Bob', 102, 25, 'Mechanichal');
+-- insert into student (name, id, age , course) values ('Charlie', 103, 25, 'Non IT');
+
+-- update student set age = '24' where course = 'Non IT';
+
+-- alter table student add column email varchar(30);
+-- update student set email = 'Alice@gmail.com' where name = 'Alice';
+-- update student set email = 'Bob@gmail.com' where name = 'Bob';
+-- update student set email = 'Charlie@gmail.com' where name = 'Charlie';
+
+-- alter table student drop column email;
+
+-- alter table student rename column name to student_name;
+-- alter table student rename to students;
+
+-- delete from students where id = 103;
+-- select * from students;
+
+-- ****************** keys ******************************
+
+-- create table dept (dept_id int primary key, dept_name varchar(30));
+
+-- create table student (name varchar(30), id int primary key, age int, 
+-- email varchar(30), adhar varchar(30), stud_id int , foreign key (stud_id) 
+-- references dept(dept_id));
+
+-- create table orders(order_id int , stud_id int, primary key(order_id, stud_id),
+-- foreign key(stud_id) references student(id));
+
+-- primary key = id
+-- candidate key = id, email, adhar 
+-- alternate key = email & adhar
+-- foreign key = stud_id
+-- composite key = order_id, stud_id
+-- super key = id, adhar, email, id & name, adhar & name, email & name,
+--  name & email & id
+
+-- ************************* constraints ***********************
+-- unique, not null, default, check , primary key & foreign key 
+
+-- create table student (name varchar(30) not null, id int primary key, age int 
+-- check (age>18), email varchar(30) unique, city varchar(30) default 'CHD');
+
+-- insert into student (name, id, age, email) values ('Joe', 101, 19, 'Joe@gamil.com');
+-- select * from student;
+
+-- apply to existing table
+-- create table student (name varchar(30), id int, age int, email varchar(30), city
+-- varchar(30));
+-- create table orders (order_name varchar(30), order_id int );
+
+-- alter table student add primary key (id);
+-- alter table orders add constraint fk_key foreign key(order_id) references 
+-- student (id);
+
+-- alter table student add constraint unique_email unique(email);
+-- alter table student add constraint check_age check (age>18);
+
+-- alter table student alter column name set not null;
+-- alter table student alter column city set default 'CHD';
+
+-- insert into student (name, id, age, email) values ('Joe', 101, 19, 'Joe@gamil.com');
+-- select * from student;
+
+-- *********************** clause *****************************
+-- select, from , where, group by, order by, having, limit, offset
+
+-- create table student (name varchar(30), id int , age int, course varchar(30));
+
+-- insert into student (name, id, age , course) values ('Alice', 101, 23, 'IT');
+-- insert into student (name, id, age , course) values ('Bob', 102, 25, 'Mechanichal');
+-- insert into student (name, id, age , course) values ('Charlie', 103, 25, 'Non IT');
+
+-- select name from student;
+-- select name, id from student;
+-- select * from student;
+
+-- select * from student where name = 'Bob';
+-- select * from student where name !='Bob';
+-- select * from student where age <25;
+-- select * from student where age >= 25;
+-- select * from student where name like 'A%';
+-- select * from student where age in (23,24);
+-- select * from student where age between 23 and 25;
+-- select * from student where name is not null;
+
+-- select age, count(*) from student group by age;
+-- select age, count(*) from student group by age having count(*)>1;
+
+-- select * from student order by age;
+-- select * from student order by age asc;
+-- select * from student order by age desc;
+
+-- select * from student limit 1;
+-- select * from student limit 1 offset 2;
+
+-- ************** operators ********************************
+-- =, <> , !=, >, <,<=,>=, and, or , not, like, in , between, null, case
+
+-- create table student (name varchar(30), id int , age int, course varchar(30));
+
+-- insert into student (name, id, age , course) values ('Alice', 101, 17, 'IT');
+-- insert into student (name, id, age , course) values ('Bob', 102, 18, 'Mechanichal');
+-- insert into student (name, id, age , course) values ('Charlie', 103, 19, 'Non IT');
+
+-- select *, case
+--   when age<18 then 'smaller than 18'
+--   when age=18 then 'equal to 18'
+--   when age>18 then 'greater than 18'
+-- else 'invaid'
+-- end as age_classification from student;
+
+-- ******************* aggregate functions **************************
+-- sum, count, avg, min & max
+
+-- create table student (name varchar(30), id int , age int, course varchar(30));
+
+-- insert into student (name, id, age , course) values ('Alice', 101, 17, 'IT');
+-- insert into student (name, id, age , course) values ('Bob', 102, 18, 'Mechanichal');
+-- insert into student (name, id, age , course) values ('Charlie', 103, 19, 'Non IT');
+
+-- select count(name) from student;
+-- select count(*) from student;
+-- select sum(age) from student;
+-- select avg(age) from student;
+-- select min(age) from student;
+-- select max(age) from student;
+
+-- ************************* joins ************************************
+-- left join, right join, inner join, full outer join, cross join & self join 
+
+-- create table student (student_id int , name varchar(30), course_id int );
+-- insert into student (student_id, name, course_id) values (1, 'Alice', 101);
+-- insert into student (student_id, name, course_id) values (2, 'Bob', 102);
+-- insert into student (student_id, name, course_id) values (3, 'Charlie', 103);
+-- insert into student (student_id, name, course_id) values (4, 'David', NULL);
+-- select * from student;
+
+-- create table course(course_id int , course_name varchar(30));
+-- insert into course (course_id, course_name) values (101, 'IT');
+-- insert into course (course_id, course_name) values (102, 'HR');
+-- insert into course (course_id, course_name) values (104, 'Mechanical');
+-- select * from course;
+
+-- select s.student_id, s.name, c.course_name from student s inner join course c
+-- on s.course_id = c.course_id;
+
+-- select s.student_id, s.name, c.course_name from student s left join course c on 
+-- s.course_id = c.course_id;
+
+-- select s.student_id, s.name, c.course_name from student s right join course c
+-- on s.course_id = c.course_id;
+
+-- select s.student_id, s.name, c.course_name from student s full outer join 
+-- course c on s.course_id = c.course_id;
+
+-- select s.name, c.course_name from student s cross join course c;
+
+-- ************************** union & union all ************************
+-- create table student_2024 (id int , name varchar(30));
+-- insert into student_2024 (id, name) values (1, 'Alice');
+-- insert into student_2024 (id, name) values (2, 'Bob');
+-- insert into student_2024 (id, name) values (3, 'Charlie');
+
+-- create table student_2025 (id int , name varchar(30));
+-- insert into student_2025 (id, name) values (3, 'Charlie');
+-- insert into student_2025 (id, name) values (4, 'David');
+-- insert into student_2025 (id, name) values (5, 'Emmy');
+
+-- select * from student_2024 union select * from student_2025;
+-- select * from student_2024 union all select * from student_2025;
+
+-- ************** wildcard characters ************************
+-- like, Ilike, %, _
+
+-- select * from student_2024 where name like 'A%';
+-- select * from student_2024 where name like '%b';
+-- select * from student_2024 where name like '%ar%';
+
+-- select * from student_2024 where name Ilike 'a%';
+-- select * from student_2024 where name Ilike '%B';
+-- select * from student_2024 where name Ilike '%AR%';
+
+-- select * from student_2024 where name like 'B__';
+-- select * from student_2024 where name Ilike 'a____';
+
+-- ***************** window functions **********************
+-- ROW_NUMBER(), RANK(), DENSE_RANK(), LEAD(), LAG()
+
+-- create table students (name varchar(30), salary int);
+-- insert into students (name, salary) values ('Alice', 5000);
+-- insert into students (name, salary) values ('Bob', 6000);
+-- insert into students (name, salary) values ('Charlie', 6000);
+-- insert into students (name, salary) values ('David', 7000);
+
+-- select name, salary, 
+-- ROW_NUMBER() over (order by salary desc) as row_no from students;
+
+-- select name, salary,
+-- RANK() over (order by salary desc ) as rank from students;
+
+-- select name , salary,
+-- DENSE_RANK() over(order by salary) as dense_rank from students;
+
+-- select name, salary,
+-- LEAD (salary) over (order by salary asc) from students;
+
+-- select name, salary,
+-- LAG(salary) over (order by salary) from students;
+
+-- ***************************** case *****************************
+
+-- select name, salary, case
+--     when salary >6000 then 'Higher'
+--     when salary = 6000 then 'Medium'
+--     when salary <6000 then 'Lower'
+-- else 'invalid'
+-- end as salary_distribution from students;
+
+-- ********************** views ************************************
+
+-- create table employee (emp_id int, name varchar(30), dept_id int);
+-- insert into employee (emp_id, name, dept_id) values (1, 'John', 101);
+-- insert into employee (emp_id, name, dept_id) values (2, 'Alice', 102);
+
+-- create table department (dept_id int , dept_name varchar(30));
+-- insert into department (dept_id, dept_name) values (101, 'IT');
+-- insert into department (dept_id, dept_name) values (102, 'HR');
+
+-- select * from employee;
+-- select * from department;
+
+-- select e.emp_id, e.name, d.dept_name 
+-- from employee e join department d on e.dept_id = d.dept_id;
+
+-- create or replace view emp_detail as 
+-- select e.emp_id, e.name, d.dept_name
+-- from employee e join department d on e.dept_id = d.dept_id;
+
+-- update employee set name = 'Ria' where emp_id = 1;
+-- select * from emp_detail;
+
+-- drop view emp_detail;
+
+-- ************************ while loop ******************************
+
+-- print 1 to 5 
+-- DO $$
+-- declare
+-- counter int :=1;
+-- begin 
+--     while counter<=5 loop
+--         raise notice 'counter = %', counter;
+--         counter:=counter+1;
+--     end loop;
+-- end $$
+
+-- -- print sum of first 5 numbers 
+-- DO $$ 
+-- declare 
+-- i int :=1; total int :=0;
+-- begin
+--     while i<=5 loop
+--         total := total+ i;
+--         i := i+1;
+--     end loop;
+--     raise notice 'total = %', total;
+-- end $$
+
+-- ************************* CTE *******************************
+
+-- CREATE TABLE employee
+-- (
+--     emp_id INT,
+--     emp_name VARCHAR(30),
+--     department VARCHAR(30),
+--     salary INT
+-- );
+
+-- INSERT INTO employee VALUES
+-- (1,'John','IT',70000),
+-- (2,'Alice','HR',50000),
+-- (3,'Bob','IT',80000),
+-- (4,'David','Finance',40000),
+-- (5,'Emma','IT',90000),
+-- (6,'Sophia','HR',60000);
+
+-- -- emp earning more than 60k
+-- WITH high_salary AS
+-- (
+--     SELECT *
+--     FROM employee
+--     WHERE salary > 60000
+-- )
+
+-- SELECT *
+-- FROM high_salary;
+
+-- -- Find IT employees whose salary is above 60,000.
+-- WITH high_salary AS
+-- (
+--     SELECT *
+--     FROM employee
+--     WHERE salary > 60000
+-- )
+
+-- SELECT *
+-- FROM high_salary
+-- WHERE department='IT';
+
+-- ************************** Coalesce ****************************
+-- CREATE TABLE employee
+-- (
+--     emp_id INT,
+--     emp_name VARCHAR(30),
+--     salary INT,
+--     bonus INT
+-- );
+
+-- INSERT INTO employee VALUES
+-- (1,'John',70000,5000),
+-- (2,'Alice',60000,NULL),
+-- (3,'Bob',80000,3000),
+-- (4,'Emma',90000,NULL);
+
+-- -- without Coalesce
+-- SELECT emp_name,
+--        bonus
+-- FROM employee;
+
+-- -- using this 
+-- SELECT emp_name,
+--        COALESCE(bonus,0) AS bonus
+-- FROM employee;
+
+-- -- multiple values 
+-- SELECT
+-- COALESCE(NULL,NULL,100,200);
+
+-- -- calculations using Coalesce
+-- SELECT
+-- emp_name,
+-- salary + COALESCE(bonus,0) AS total_salary
+-- FROM employee;
+
+-- ********************** subquery ******************************
+
+-- create table employee (emp_id INT PRIMARY KEY, emp_name VARCHAR(30), salary INT,
+-- dept_id INT, manager_id INT);
+
+-- INSERT INTO employee VALUES
+-- (1,'John',70000,101,NULL),
+-- (2,'Alice',50000,101,1),
+-- (3,'Bob',60000,102,4),
+-- (4,'David',90000,102,NULL),
+-- (5,'Emma',45000,103,6),
+-- (6,'Chris',85000,103,NULL),
+-- (7,'Sophia',55000,101,1),
+-- (8,'James',40000,102,4);
+
+-- select * from employee;
+
+-- create table department (dept_id int, dept_name varchar(30));
+-- INSERT INTO department VALUES
+-- (101,'IT'),
+-- (102,'HR'),
+-- (103,'Finance');
+
+-- select * from department;
+
+-- -- find employees working in IT dept 
+-- select * from employee 
+-- where dept_id = (select dept_id from department where dept_name = 'IT');
+
+-- -- find employees earing more than alice 
+-- select * from employee where salary > (
+--     select salary from employee where emp_name = 'Alice'
+-- );
+
+-- -- find employees earning less than james 
+-- select * from employee where salary < (
+--     select salary from employee where emp_name = 'James'
+-- );
+
+-- -- Find employees whose salary equals Chris.
+-- select * from employee where salary = (
+--     select salary from employee where emp_name = 'Chris'
+-- );
+
+-- -- Find employees NOT working in Finance.
+-- select * from employee where dept_id <> (
+--     select dept_id from department where dept_name = 'Finance'
+-- );
+
+-- -- Find employees working in IT or HR.
+-- select * from employee where dept_id in (
+--     select dept_id from department where dept_name in ('IT', 'HR')
+-- );
+
+-- -- Employees not working in HR.
+-- select * from employee where dept_id <> (
+--     select dept_id from department where dept_name = 'HR'
+-- );
+
+-- -- Find employees earning more than at least one Finance employee.
+-- select * from employee where salary > any(
+--     select salary from employee where dept_id = 103
+-- );
+
+-- -- Find employees earning more than every Finance employee.
+-- select * from employee where salary > all (
+--     select salary from employee where dept_id = 103
+-- )
+
+-- -- Return departments that have employees.
